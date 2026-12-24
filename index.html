@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title data-en="Arcade">街机游戏厅</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui,"Microsoft YaHei",sans-serif; color: #f3e7cb; background: #191916 }
+    * { box-sizing: border-box }
+    body { margin: 0 }
+    main { max-width: 64rem; margin: 0 auto; padding: clamp(2rem,7vw,6rem) 1.25rem }
+    header { border-top: 3px solid #d99a63; padding-top: 1rem }
+    .topline, .languages { display: flex; align-items: center }
+    .topline { justify-content: space-between; gap: .5rem }
+    .languages { border: 1px solid #716752 }
+    .languages button { padding: .5rem .8rem; min-height: 2.5rem; border: 0; background: #26251f; color: inherit; font: 600 .875rem system-ui,sans-serif; cursor: pointer }
+    .languages button:hover { background: #40382b }
+    .languages button[aria-pressed="true"] { background: #efba83; color: #24190f }
+    .languages button:focus-visible { outline: 2px solid #efba83; outline-offset: 3px; z-index: 1 }
+    small { color: #d4ac86; font: 700 .75rem/1.5 monospace; letter-spacing: .1em }
+    h1 { margin: .35rem 0 2rem; font-size: clamp(2rem,5vw,3.5rem) }
+    h2 { margin: 0; font-size: 1.3rem }
+    p { color: #c2b9a7; margin: .45rem 0 1.3rem }
+    section + section { margin-top: 2.75rem }
+    nav { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: 1rem }
+    a, .theme { display: block; background: #26251f; border: 1px solid #595445; color: inherit; text-decoration: none }
+    a:hover, a:focus-visible { border-color: #efba83; outline: 2px solid #efba83; outline-offset: 2px }
+    img { display: block; width: 100%; height: 12rem; object-fit: cover; object-position: 50% 38%; image-rendering: pixelated; background: #302b23 }
+    img.center { object-position: 50% 50%; background: #0d1021 }
+    img.smooth { image-rendering: auto }
+    .caption { display: grid; gap: .3rem; padding: 1rem }
+    strong { font-size: 1.25rem }
+    .resolutions { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; padding: 0 1rem 1rem }
+    .resolutions a { padding: .55rem 0; text-align: center; font-size: .875rem; background: #191916 }
+    .resolutions a:first-child { background: #efba83; border-color: #efba83; color: #24190f }
+    .resolutions span:last-child { display: block; margin-top: .2rem; font: bold .875rem monospace }
+    @media (min-width: 40rem) {
+      .theme:only-child { display: grid; grid-template-columns: 18rem 1fr; align-items: center }
+      .theme:only-child img { grid-row: span 2 }
+    }
+  </style>
+  
+</head>
+<body>
+  <main>
+    <header>
+      <div class="topline">
+        <small>ARCADE</small>
+        <div class="languages" role="group" aria-label="页面语言" data-en-label="Page language">
+          <button type="button" lang="zh-CN" aria-pressed="true">简体中文</button>
+          <button type="button" lang="en" aria-pressed="false">English</button>
+        </div>
+      </div>
+      <h1 data-en="Game Library">街机游戏厅</h1>
+    </header>
+    <section>
+      <h2 data-en="IRON WING">IRON WING 铁翼</h2>
+      <p data-en="Choose a theme and fly through eight stages. Choose SD for arcade scanlines or HD for more detail. Both fit the available space. Play with a keyboard, mouse or touchscreen.">任选一种画风，挑战八关。标清带街机扫描线，高清呈现更多细节。两档均等比放至最大，支持键盘、鼠标拖动与触屏。</p>
+      
+      <nav aria-label="IRON WING 美术方案" data-en-label="Iron Wing themes">
+        <div class="theme">
+          <img class="center smooth" src="./iron-wing/images/geometry.png" alt="">
+          <div class="caption"><small>01 / CLASSIC</small><strong data-en="Sacred Geometry">神圣几何</strong></div>
+          <div class="resolutions">
+            <a href="./iron-wing/index.html?theme=classic&amp;scale=1" aria-label="神圣几何 标清 240 × 320" data-en-label="Sacred Geometry SD 240 × 320"><span data-en="SD">标清</span><span>240 × 320</span></a>
+            <a href="./iron-wing/index.html?theme=classic&amp;scale=3" aria-label="神圣几何 高清 720 × 960" data-en-label="Sacred Geometry HD 720 × 960"><span data-en="HD">高清</span><span>720 × 960</span></a>
+          </div>
+        </div>
+        <div class="theme">
+          <img class="center smooth" src="./iron-wing/images/ink.png" alt="">
+          <div class="caption"><small>02 / INK</small><strong data-en="Ink Geometry">墨韵几何</strong></div>
+          <div class="resolutions">
+            <a href="./iron-wing/index.html?theme=geometry&amp;scale=1" aria-label="墨韵几何 标清 240 × 320" data-en-label="Ink Geometry SD 240 × 320"><span data-en="SD">标清</span><span>240 × 320</span></a>
+            <a href="./iron-wing/index.html?theme=geometry&amp;scale=3" aria-label="墨韵几何 高清 720 × 960" data-en-label="Ink Geometry HD 720 × 960"><span data-en="HD">高清</span><span>720 × 960</span></a>
+          </div>
+        </div>
+      </nav>
+    </section>
+    
+  </main>
+  <script>
+    const languages = document.querySelectorAll('.languages button');
+    const gameLinks = [...document.querySelectorAll('.resolutions a')].map(el => [el, el.getAttribute('href')]);
+    const debugLanguages = document.querySelectorAll('.debug input[name="lang"]');
+    const labels = [...document.querySelectorAll('[data-en]')].map(el => [el, el.textContent]);
+    const ariaLabels = [...document.querySelectorAll('[data-en-label]')].map(el => [el, el.getAttribute('aria-label')]);
+
+    function setLanguage(lang) {
+      document.documentElement.lang = lang;
+      for (const [link, href] of gameLinks) link.href = lang === 'en' ? href + '&lang=en' : href;
+      for (const input of debugLanguages) input.disabled = lang !== 'en';
+      for (const [el, zh] of labels) el.textContent = lang === 'en' ? el.dataset.en : zh;
+      for (const [el, zh] of ariaLabels) el.setAttribute('aria-label', lang === 'en' ? el.dataset.enLabel : zh);
+      for (const button of languages) button.setAttribute('aria-pressed', String(button.lang === lang));
+      window.dispatchEvent(new Event('arcade-lang'));
+    }
+
+    const storageKey = 'arcade-home-language';
+    let saved;
+    try { saved = localStorage.getItem(storageKey); } catch {}
+    if (saved === 'en') setLanguage('en');
+    for (const button of languages) {
+      button.addEventListener('click', () => {
+        setLanguage(button.lang);
+        try { localStorage.setItem(storageKey, button.lang); } catch {}
+      });
+    }
+  </script>
+</body>
+</html>
