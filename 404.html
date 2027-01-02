@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#191916">
+  <link id="favicon" rel="icon" href="/arcade/iron-wing/images/icon-192.png">
+  <title data-en="Page Not Found · Arcade">页面未找到 · 街机游戏厅</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui,"Microsoft YaHei",sans-serif; color: #f3e7cb; background: #191916 }
+    * { box-sizing: border-box }
+    body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 1.5rem }
+    main { max-width: 30rem; width: 100%; padding: 1.75rem; background: #26251f; border: 1px solid #595445; border-top: 3px solid #d99a63 }
+    small { color: #d4ac86; font: 700 .75rem/1.5 monospace; letter-spacing: .12em }
+    h1 { margin: .4rem 0 .8rem; font-size: 1.75rem }
+    p { margin: 0 0 1.4rem; color: #c2b9a7; line-height: 1.6 }
+    a { display: inline-block; padding: .6rem 1.2rem; font-weight: 700; color: #24190f; background: #efba83; text-decoration: none }
+    a:hover, a:focus-visible { outline: 2px solid #efba83; outline-offset: 2px }
+  </style>
+</head>
+<body>
+  <main>
+    <small>404 · ARCADE</small>
+    <h1 data-en="Page not found">页面未找到</h1>
+    <p data-en="The link may be outdated or moved. Return to the game library to launch IRON WING.">当前访问的地址不存在或已变更，请返回街机游戏厅进入游戏。</p>
+    <a href="/arcade/" data-en="Back to Arcade">返回街机游戏厅</a>
+  </main>
+  <script>
+    // Pages serves this document at the missing URL, including nested directories.
+    const base = location.pathname.match(/^\/(?:arcade|release|web)\//);
+    const root = base ? base[0] : '/';
+    document.querySelector('a').href = root;
+    const icon = document.getElementById?.('favicon');
+    if (icon) icon.href = root + (root === '/web/' ? 'iron-wing/themes/geometry.png' : 'iron-wing/images/icon-192.png');
+    try {
+      if (localStorage.getItem('arcade-home-language') === 'en') {
+        document.documentElement.lang = 'en';
+        for (const el of document.querySelectorAll('[data-en]')) el.textContent = el.dataset.en;
+      }
+    } catch {}
+  </script>
+</body>
+</html>

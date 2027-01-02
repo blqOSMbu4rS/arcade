@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#191916">
+  <meta name="description" content="街机游戏厅：在线游玩 IRON WING 铁翼（神圣几何），八关竖版弹幕射击，支持单人与本地双人、键盘鼠标触屏及游戏手柄。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Arcade · IRON WING 街机游戏厅">
+  <meta property="og:description" content="Play IRON WING (Sacred Geometry) in the browser — an 8-stage vertical bullet-hell shooter powered by hardware WebGPU.">
+  <meta property="og:image" content="https://blqOSMbu4rS.github.io/arcade/iron-wing/images/geometry.png">
+  <meta property="og:url" content="https://blqOSMbu4rS.github.io/arcade/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./iron-wing/images/icon-192.png">
+  <link rel="apple-touch-icon" href="./iron-wing/images/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title data-en="Arcade">街机游戏厅</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui,"Microsoft YaHei",sans-serif; color: #f3e7cb; background: #191916 }
+    * { box-sizing: border-box }
+    body { margin: 0 }
+    main { max-width: 64rem; margin: 0 auto; padding: clamp(2rem,7vw,6rem) 1.25rem }
+    header { border-top: 3px solid #d99a63; padding-top: 1rem }
+    .topline, .languages { display: flex; align-items: center }
+    .topline { justify-content: space-between; gap: .5rem }
+    .languages { border: 1px solid #716752 }
+    .languages button { padding: .5rem .8rem; min-height: 2.5rem; border: 0; background: #26251f; color: inherit; font: 600 .875rem system-ui,sans-serif; cursor: pointer }
+    .languages button:hover { background: #40382b }
+    .languages button[aria-pressed="true"] { background: #efba83; color: #24190f }
+    .languages button:focus-visible { outline: 2px solid #efba83; outline-offset: 3px; z-index: 1 }
+    small { color: #d4ac86; font: 700 .75rem/1.5 monospace; letter-spacing: .1em }
+    h1 { margin: .35rem 0 2rem; font-size: clamp(2rem,5vw,3.5rem) }
+    h2 { margin: 0; font-size: 1.3rem }
+    p { color: #c2b9a7; margin: .45rem 0 1.3rem }
+    section + section { margin-top: 2.75rem }
+    nav { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: 1rem }
+    a, .theme { display: block; background: #26251f; border: 1px solid #595445; color: inherit; text-decoration: none }
+    a:hover, a:focus-visible { border-color: #efba83; outline: 2px solid #efba83; outline-offset: 2px }
+    img { display: block; width: 100%; height: 12rem; object-fit: cover; object-position: 50% 38%; image-rendering: pixelated; background: #302b23 }
+    img.center { object-position: 50% 50%; background: #0d1021 }
+    img.smooth { image-rendering: auto }
+    .caption { display: grid; gap: .3rem; padding: 1rem }
+    strong { font-size: 1.25rem }
+    .display-modes { margin: 0; border: 0; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; padding: 0 1rem 1rem }
+    .display-modes legend { padding: 0 0 .45rem; font-size: .8rem; color: #c2b9a7 }
+    .display-modes a { padding: .55rem 0; text-align: center; font-size: .875rem; background: #191916 }
+    .display-modes a.modern { background: #efba83; border-color: #efba83; color: #24190f }
+    .display-modes span:last-child { display: block; margin-top: .2rem; font: bold .875rem monospace }
+    @media (min-width: 40rem) {
+      .theme:only-child { display: grid; grid-template-columns: 18rem 1fr; align-items: center }
+      .theme:only-child img { grid-row: span 2 }
+    }
+    .gpu-banner {
+      margin: 0 0 1.5rem;
+      padding: .9rem 1rem;
+      background: #2f2318;
+      border: 1px solid #a8743d;
+      border-left: 4px solid #efba83;
+      color: #f7e7c8;
+      font-size: .92rem;
+      line-height: 1.55;
+    }
+    .gpu-banner strong { display: block; font-size: 1rem; color: #ffcf70; margin-bottom: .25rem }
+  </style>
+  
+</head>
+<body>
+  <main>
+    <header>
+      <div class="topline">
+        <small>ARCADE</small>
+        <div class="languages" role="group" aria-label="页面语言" data-en-label="Page language">
+          <button type="button" lang="zh-CN" aria-pressed="true">简体中文</button>
+          <button type="button" lang="en" aria-pressed="false">English</button>
+        </div>
+      </div>
+      <h1 data-en="Game Library">街机游戏厅</h1>
+    </header>
+    <div id="gpu-banner" class="gpu-banner" role="alert" hidden>
+      <strong id="gpu-banner-title"></strong>
+      <span id="gpu-banner-body"></span>
+    </div>
+    <section>
+      <h2 data-en="IRON WING">IRON WING 铁翼</h2>
+      <p data-en="Eight stages. Play with a keyboard, mouse, touchscreen or gamepad. Both modes require WebGPU with hardware acceleration.">挑战八关，支持键盘、鼠标拖动、触屏与手柄。两种画面模式均需 WebGPU 和浏览器硬件加速。</p>
+      
+      <nav aria-label="IRON WING 美术方案" data-en-label="Iron Wing themes">
+        <div class="theme">
+          <img class="center smooth" src="./iron-wing/images/geometry.png" alt="">
+          <div class="caption"><small>01 / CLASSIC</small><strong data-en="Sacred Geometry">神圣几何</strong></div>
+          <fieldset class="display-modes">
+            <legend data-en="Display Mode">画面模式</legend>
+            <a href="./iron-wing/index.html?theme=classic&amp;scale=3" class="modern" aria-label="神圣几何 现代 720 × 960" data-en-label="Sacred Geometry Modern 720 × 960"><span data-en="Modern">现代</span><span>720 × 960</span></a>
+            <a href="./iron-wing/index.html?theme=classic&amp;scale=1" aria-label="神圣几何 复古 240 × 320" data-en-label="Sacred Geometry Retro 240 × 320"><span data-en="Retro">复古</span><span>240 × 320</span></a>
+          </fieldset>
+        </div>
+      </nav>
+    </section>
+    
+    
+  </main>
+  <script>
+    const languages = document.querySelectorAll('.languages button');
+    const gameLinks = [...document.querySelectorAll('.display-modes a')].map(el => [el, el.getAttribute('href')]);
+    const debugLanguages = document.querySelectorAll('.debug input[name="lang"]');
+    const labels = [...document.querySelectorAll('[data-en]')].map(el => [el, el.textContent]);
+    const ariaLabels = [...document.querySelectorAll('[data-en-label]')].map(el => [el, el.getAttribute('aria-label')]);
+    const gpuBanner = document.getElementById('gpu-banner');
+    const gpuTitle = document.getElementById('gpu-banner-title');
+    const gpuBody = document.getElementById('gpu-banner-body');
+    let gpuIssue = null;
+
+    function renderGpuBanner(lang) {
+      if (!gpuIssue) return;
+      const en = lang === 'en';
+      if (gpuIssue === 'file') {
+        gpuTitle.textContent = en ? 'HTTP server required' : '需要通过 HTTP 服务运行';
+        gpuBody.textContent = en
+          ? 'Open this page over localhost or HTTPS. Local file:// pages cannot supply WebGPU textures.'
+          : '请通过本地 HTTP 服务器或 HTTPS 打开页面，直接双击本地 HTML 文件无法加载 WebGPU 纹理。';
+      } else {
+        gpuTitle.textContent = gpuIssue === 'no-api'
+          ? (en ? 'WebGPU not detected in this browser' : '当前浏览器不支持 WebGPU')
+          : (en ? 'Hardware WebGPU adapter unavailable' : '未检测到可用的硬件 WebGPU');
+        gpuBody.textContent = en
+          ? 'IRON WING requires hardware-accelerated WebGPU. Please open this page in Chrome / Edge 113+, Safari 26+, or another WebGPU-capable browser with hardware acceleration enabled.'
+          : '铁翼（神圣几何）需要硬件加速 WebGPU。请使用 Chrome / Edge 113+、Safari 26+ 或支持 WebGPU 的浏览器，并确认已开启硬件加速。';
+      }
+      gpuBanner.hidden = false;
+    }
+
+    function setLanguage(lang) {
+      document.documentElement.lang = lang;
+      for (const [link, href] of gameLinks) {
+        const separator = href.includes('?') ? '&' : '?';
+        link.href = lang === 'en' ? href + separator + 'lang=en' : href;
+      }
+      for (const input of debugLanguages) input.disabled = lang !== 'en';
+      for (const [el, zh] of labels) el.textContent = lang === 'en' ? el.dataset.en : zh;
+      for (const [el, zh] of ariaLabels) el.setAttribute('aria-label', lang === 'en' ? el.dataset.enLabel : zh);
+      for (const button of languages) button.setAttribute('aria-pressed', String(button.lang === lang));
+      renderGpuBanner(lang);
+    }
+
+    const storageKey = 'arcade-home-language';
+    function syncLanguageFromStorage() {
+      let saved;
+      try { saved = localStorage.getItem(storageKey); } catch {}
+      setLanguage(saved === 'en' ? 'en' : 'zh-CN');
+    }
+    syncLanguageFromStorage();
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) syncLanguageFromStorage();
+    });
+    for (const button of languages) {
+      button.addEventListener('click', () => {
+        setLanguage(button.lang);
+        try { localStorage.setItem(storageKey, button.lang); } catch {}
+      });
+    }
+
+    (async () => {
+      if (location.protocol === 'file:') {
+        gpuIssue = 'file';
+      } else if (!navigator.gpu) {
+        gpuIssue = 'no-api';
+      } else {
+        try {
+          const adapter = await navigator.gpu.requestAdapter();
+          if (!adapter || adapter.isFallbackAdapter || adapter.info?.isFallbackAdapter) gpuIssue = 'no-adapter';
+        } catch {
+          gpuIssue = 'no-adapter';
+        }
+      }
+      if (gpuIssue) renderGpuBanner(document.documentElement.lang);
+    })();
+  </script>
+</body>
+</html>

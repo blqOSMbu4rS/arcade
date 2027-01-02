@@ -1,0 +1,22 @@
+{
+  "name": "Arcade · IRON WING",
+  "short_name": "IRON WING",
+  "description": "Eight-stage vertical bullet-hell shooter powered by hardware WebGPU.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070a12",
+  "theme_color": "#070a12",
+  "icons": [
+    {
+      "src": "./iron-wing/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./iron-wing/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
